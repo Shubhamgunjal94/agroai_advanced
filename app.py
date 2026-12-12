@@ -1,14 +1,21 @@
 import sys
 from pathlib import Path
-sys.path.insert(0,str(Path(__file__).resolve().parent))
+
+ROOT_DIR = Path(_file_).resolve().parent
+SRC_DIR = ROOT_DIR / "src"
+
+sys.path.insert(0, str(ROOT_DIR))
+sys.path.insert(0, str(SRC_DIR))
+
 import streamlit as st
 import pandas as pd
 import numpy as np
 import joblib
 import plotly.express as px
 from PIL import Image
-from src.model_utils import ensure_models, MODELS, DATA
-from src.weather import get_weather
+
+from model_utils import ensure_models, MODELS, DATA
+from weather import get_weather
 
 st.set_page_config(page_title="AgroAI | Smart Agriculture",page_icon="🌱",layout="wide")
 st.markdown("""<style>
