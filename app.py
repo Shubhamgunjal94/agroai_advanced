@@ -4,8 +4,14 @@ from pathlib import Path
 ROOT_DIR = Path(_file_).resolve().parent
 SRC_DIR = ROOT_DIR / "src"
 
-sys.path.insert(0, str(ROOT_DIR))
+if not SRC_DIR.is_dir():
+    raise FileNotFoundError(f"src folder not found: {SRC_DIR}")
+
+if not (SRC_DIR / "model_utils.py").is_file():
+    raise FileNotFoundError("model_utils.py is missing inside src folder")
+
 sys.path.insert(0, str(SRC_DIR))
+sys.path.insert(0, str(ROOT_DIR))
 
 import streamlit as st
 import pandas as pd
